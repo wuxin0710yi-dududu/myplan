@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>“我的一五计划”发展规划表 (2025-2030)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        body { font-family: 'Noto Sans SC', sans-serif; background-color: #f8fafc; }
+        
+        /* 表单样式 */
+        input, textarea { 
+            background-color: transparent; 
+            border-bottom: 1px solid #e2e8f0; 
+            transition: border-color 0.3s; 
+            width: 100%; 
+        }
+        input:focus, textarea:focus { outline: none; border-bottom-color: #3b82f6; }
+        .table-input { border: none; width: 100%; height: 100%; padding: 8px; resize: none; display: block; min-height: 60px; }
+        
+        /* 打印适配样式 */
+        .section-block { page-break-inside: avoid; break-inside: avoid; margin-bottom: 20px; }
+        
+        /* 生成PDF时，临时的文本替换样式 */
+        .pdf-text-replacement {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            display: block;
+            width: 100%;
+            padding: 2px 0;
+            color: #1e293b;
+        }
+
+        @media print { 
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="capture-area" class="max-w-4xl mx-auto bg-white shadow-xl rounded-xl mb-10">
+        <!-- 头部装饰 -->
+        <div class="h-2 bg-gradient-to-r from-blue-500 to-purple-600 w-full rounded-t-xl"></div>
+        
+        <div class="p-8 md:p-12">
+            <!-- 标题区 -->
+            <header class="text-center mb-12 section-block">
+                <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">个人成长 | “我的一五计划”发展规划表</h1>
+                <p class="text-blue-600 font-medium tracking-widest uppercase">2025 — 2030</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 text-left">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-gray-500 flex-shrink-0">姓名：</span>
+                        <input type="text" placeholder="请输入姓名" class="font-medium">
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-gray-500 flex-shrink-0">专业：</span>
+                        <input type="text" value="电气工程及其自动化" class="font-medium">
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-gray-500 flex-shrink-0">日期：</span>
+                        <input type="text" id="current-date" class="font-medium">
+                    </div>
+                </div>
+            </header>
+
+            <!-- 第一部分 -->
+            <section class="mb-12 section-block">
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">一</div>
+                    <h2 class="text-xl font-bold text-gray-800 border-b-2 border-blue-200 pb-1 flex-grow">宏观愿景：我的“五年关键词”</h2>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-lg space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-blue-800 mb-2">我的关键词：</label>
+                        <input type="text" placeholder="在这里写下你的核心主旋律..." class="text-lg font-bold text-blue-900 border-blue-200">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-blue-800 mb-2">五年后的身份定位：</label>
+                        <textarea rows="2" placeholder="描述五年后你希望成为一个什么样的人..." class="text-gray-700 border-blue-200"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 第二部分 -->
+            <section class="mb-12 section-block">
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">二</div>
+                    <h2 class="text-xl font-bold text-gray-800 border-b-2 border-purple-200 pb-1 flex-grow">维度拆解：全方位成长指标</h2>
+                </div>
+                <div class="overflow-hidden border border-gray-200 rounded-lg">
+                    <table class="w-full border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-gray-50">
+                                <th class="border-b border-gray-200 p-3 w-1/4">维度核心目标</th>
+                                <th class="border-b border-gray-200 p-3 w-5/12">操作方案</th>
+                                <th class="border-b border-gray-200 p-3 w-1/3">达成标记</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border-b border-gray-200 p-3 bg-red-50 font-semibold text-center">【身心能量】</td>
+                                <td class="border-b border-gray-200 p-0"><textarea class="table-input" placeholder="1. 每周..."></textarea></td>
+                                <td class="border-b border-gray-200 p-0"><textarea class="table-input" placeholder="体脂率控制在..."></textarea></td>
+                            </tr>
+                            <tr>
+                                <td class="border-b border-gray-200 p-3 bg-orange-50 font-semibold text-center">【生活质感】</td>
+                                <td class="border-b border-gray-200 p-0"><textarea class="table-input" placeholder="1. 学习一门..."></textarea></td>
+                                <td class="border-b border-gray-200 p-0"><textarea class="table-input" placeholder="能演奏..."></textarea></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 第三部分 -->
+            <section class="mb-12 section-block">
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">三</div>
+                    <h2 class="text-xl font-bold text-gray-800 border-b-2 border-green-200 pb-1 flex-grow">节奏规划：五年步调安排</h2>
+                </div>
+                <div class="space-y-6">
+                    <div class="relative pl-8 border-l-2 border-dotted border-green-300">
+                        <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-green-500"></div>
+                        <h3 class="font-bold text-green-800">第一年（大二-大三）：打基座期</h3>
+                        <textarea rows="2" class="mt-2 text-sm text-gray-600" placeholder="重点任务：夯实基础学科..."></textarea>
+                    </div>
+                    <div class="relative pl-8 border-l-2 border-dotted border-green-300">
+                        <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-green-500"></div>
+                        <h3 class="font-bold text-green-800">第二、三年（大三-毕业）：定向期</h3>
+                        <textarea rows="2" class="mt-2 text-sm text-gray-600" placeholder="重点任务：确定考研或就业方向..."></textarea>
+                    </div>
+                    <div class="relative pl-8 border-l-2 border-dotted border-green-300">
+                        <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-green-500"></div>
+                        <h3 class="font-bold text-green-800">第四、五年：转换期</h3>
+                        <textarea rows="2" class="mt-2 text-sm text-gray-600" placeholder="重点任务：适应环境，建立口碑..."></textarea>
+                    </div>
+                </div>
+                
+            </section>
+            <!-- 第四部分：风险预控 -->
+                <section class="mb-12">
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-red-600 text-white rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">四</div>
+                        <h2 class="text-xl font-bold text-gray-800 border-b-2 border-red-200 pb-1 flex-grow">风险预控：面对挫折的“熔断机制”</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-4 bg-red-50 rounded-lg">
+                            <label class="block text-sm font-semibold text-red-800 mb-2">心态调节方案：</label>
+                            <textarea rows="3" placeholder="例如：允许自己消沉48小时，然后复盘..." class="text-sm border-red-200 focus:border-red-600"></textarea>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">我的“避风港”（人或地方）：</label>
+                            <textarea rows="3" placeholder="例如：回一趟老家、和挚友去露营..." class="text-sm border-gray-300 focus:border-gray-600"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 第五部分：誓约与启动 -->
+                <section class="mb-4">
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold mr-3 shadow-lg">五</div>
+                        <h2 class="text-xl font-bold text-gray-800 border-b-2 border-indigo-200 pb-1 flex-grow">誓约与启动（仪式感）</h2>
+                    </div>
+                    <div class="text-center italic text-gray-500 mb-6 px-10">
+                        “这份计划不是一张纸，而是我对未来五年时间的尊重与承诺。”
+                    </div>
+                    <div class="space-y-6 max-w-lg mx-auto">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-sm font-semibold flex-shrink-0">今日启动行动：</span>
+                            <input type="text" placeholder="今晚就能做的一件小事" class="text-indigo-700">
+                        </div>
+                        <div class="flex flex-col items-center mt-10">
+                            <input type="text" placeholder="（此处输入你的签名或座右铭）" class="text-center italic font-bold text-xl mb-2 w-full max-w-sm">
+                            <div class="h-px bg-gray-400 w-48"></div>
+                            <span class="text-xs text-gray-400 mt-2">五年后的我，请检阅</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+           
+
+    <!-- 浮动操作栏 -->
+    <div class="fixed bottom-6 right-6 no-print flex flex-col space-y-3">
+        <button onclick="saveProgress()" class="bg-gray-800 hover:bg-black text-white px-6 py-3 rounded-full shadow-xl transition">
+            暂存草稿
+        </button>
+        <button id="exportBtn" onclick="exportToPDF()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full shadow-xl transition font-bold">
+            导出 PDF 报告
+        </button>
+    </div>
+
+    <script>
+        window.onload = () => {
+            const now = new Date();
+            const dateInput = document.getElementById('current-date');
+            if (dateInput) dateInput.value = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+            loadProgress();
+        };
+
+        async function exportToPDF() {
+            const btn = document.getElementById('exportBtn');
+            const element = document.getElementById('capture-area');
+            
+            btn.innerText = "正在准备内容...";
+            btn.disabled = true;
+
+            // --- 核心逻辑：将 Input 替换为文本节点 ---
+            // 创建一个克隆体用于打印，这样不会破坏页面上的输入框
+            const clone = element.cloneNode(true);
+            const originalInputs = element.querySelectorAll('input, textarea');
+            const clonedInputs = clone.querySelectorAll('input, textarea');
+
+            originalInputs.forEach((orig, index) => {
+                const val = orig.value || orig.getAttribute('placeholder') || "";
+                const replacement = document.createElement('div');
+                replacement.className = 'pdf-text-replacement';
+                replacement.innerText = orig.value; // 只取用户输入的值
+                
+                // 如果是表格里的输入框，保持较小的字体
+                if (orig.classList.contains('table-input')) {
+                    replacement.style.fontSize = '12px';
+                    replacement.style.padding = '8px';
+                }
+
+                clonedInputs[index].parentNode.replaceChild(replacement, clonedInputs[index]);
+            });
+
+            // --- 配置 PDF 选项 ---
+            const opt = {
+                margin:       [10, 10, 10, 10],
+                filename:     '我的五年计划_2025_2030.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { 
+                    scale: 2, 
+                    useCORS: true, 
+                    letterRendering: true,
+                    scrollY: 0
+                },
+                pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            try {
+                btn.innerText = "正在生成PDF...";
+                // 使用克隆的、已经替换了文本的节点来生成PDF
+                await html2pdf().set(opt).from(clone).save();
+                btn.innerText = "导出 PDF 报告";
+            } catch (err) {
+                console.error('PDF生成失败:', err);
+                alert("导出失败，请重试");
+                btn.innerText = "导出 PDF 报告";
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function saveProgress() {
+            const inputs = document.querySelectorAll('input, textarea');
+            const data = Array.from(inputs).map(el => el.value);
+            localStorage.setItem('fiveYearPlanData_v2', JSON.stringify(data));
+            alert("已保存到浏览器本地！下次打开会自动填充。");
+        }
+
+        function loadProgress() {
+            const data = JSON.parse(localStorage.getItem('fiveYearPlanData_v2'));
+            if (data) {
+                const inputs = document.querySelectorAll('input, textarea');
+                inputs.forEach((el, i) => { if (data[i] !== undefined) el.value = data[i]; });
+            }
+        }
+    </script>
+</body>
+</html>
